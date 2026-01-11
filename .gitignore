@@ -46,3 +46,6 @@ __pycache__/
 *.tmp
 *.temp
 .cache/
+
+*storybook.log
+storybook-static

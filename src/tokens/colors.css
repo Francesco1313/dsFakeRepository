@@ -1,0 +1,37 @@
+/**
+ * Design System Color Tokens
+ * Generated from Figma design
+ */
+
+:root {
+  /* Grays */
+  --color-gray-1: #333333;
+  --color-gray-2: #4f4f4f;
+  --color-gray-4: #bdbdbd;
+  --color-gray-5: #e0e0e0;
+  --color-gray-6: #f2f2f2;
+
+  /* Neutrals */
+  --color-white: #ffffff;
+
+  /* Primary - Teal */
+  --color-primary-teal-50: #e1f7f5;
+  --color-primary-teal-600: #029c91;
+
+  /* Semantic colors */
+  --color-text-primary: var(--color-gray-1);
+  --color-text-secondary: var(--color-gray-2);
+  --color-text-inverse: var(--color-white);
+
+  --color-border: var(--color-gray-5);
+  --color-border-light: var(--color-gray-6);
+
+  --color-background-white: var(--color-white);
+  --color-background-gray: var(--color-gray-6);
+
+  --color-action-primary: var(--color-primary-teal-600);
+  --color-action-hover: var(--color-primary-teal-50);
+
+  --color-scrollbar-track: var(--color-gray-6);
+  --color-scrollbar-thumb: var(--color-gray-4);
+}

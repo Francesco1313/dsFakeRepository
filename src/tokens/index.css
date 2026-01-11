@@ -1,0 +1,21 @@
+/**
+ * Design System Tokens
+ * Main entry point for all design tokens
+ */
+
+@import './colors.css';
+@import './typography.css';
+@import './spacing.css';
+
+/* Global resets and base styles */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: var(--font-family-primary);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}

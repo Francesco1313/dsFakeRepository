@@ -1,0 +1,202 @@
+import { Canvas, Meta, ArgTypes, Story } from '@storybook/blocks';
+import * as TagManagerMultiSelectorStories from './TagManagerMultiSelector.stories';
+
+<Meta of={TagManagerMultiSelectorStories} />
+
+# Tag Manager Multi-Selector
+
+A dropdown component for selecting and managing tags with multi-selection support, new tag creation, and full keyboard accessibility.
+
+## Purpose
+
+The Tag Manager Multi-Selector allows users to:
+- Select multiple tags from a list
+- Create new tags on the fly
+- Manage existing tags
+- Navigate and interact using keyboard
+- View selected tags with visual feedback
+
+## Anatomy
+
+The component consists of:
+
+1. **Options List** - Scrollable list of available tags
+2. **Tag Options** - Individual selectable tag items
+3. **New Tag Option** - Special highlighted option for creating new tags
+4. **Scrollbar** - Custom scrollbar for long lists
+5. **Manage Tags Action** - Button to access tag management
+
+## Usage
+
+### Basic Usage
+
+```tsx
+import { TagManagerMultiSelector } from '@/components';
+
+const tags = [
+  { id: '1', label: 'design' },
+  { id: '2', label: 'development' },
+  { id: '3', label: 'marketing' },
+];
+
+function MyComponent() {
+  const [selectedTags, setSelectedTags] = useState<string[]>([]);
+
+  return (
+    <TagManagerMultiSelector
+      tags={tags}
+      selectedTags={selectedTags}
+      onSelectTag={(id) => setSelectedTags([...selectedTags, id])}
+      onDeselectTag={(id) => setSelectedTags(selectedTags.filter(t => t !== id))}
+      onManageTags={() => console.log('Manage tags')}
+    />
+  );
+}
+```
+
+### With New Tag Creation
+
+```tsx
+const [searchValue, setSearchValue] = useState('');
+const [tags, setTags] = useState(initialTags);
+
+<TagManagerMultiSelector
+  tags={tags}
+  searchValue={searchValue}
+  showNewTag={!!searchValue}
+  onSearchChange={setSearchValue}
+  onCreateTag={(label) => {
+    const newTag = { id: generateId(), label };
+    setTags([newTag, ...tags]);
+    setSearchValue('');
+  }}
+/>
+```
+
+## Examples
+
+### Default State
+
+<Canvas of={TagManagerMultiSelectorStories.Default} />
+
+### With New Tag
+
+<Canvas of={TagManagerMultiSelectorStories.WithNewTag} />
+
+### With Selected Items
+
+<Canvas of={TagManagerMultiSelectorStories.WithSelected} />
+
+### Interactive Example
+
+<Canvas of={TagManagerMultiSelectorStories.Interactive} />
+
+## Props
+
+<ArgTypes of={TagManagerMultiSelectorStories} />
+
+## Variants & States
+
+### Tag States
+
+- **Default** - Normal unselected state
+- **Hover** - Mouse hover or keyboard focus
+- **Selected** - Tag is selected (light teal background)
+- **New** - New tag creation option (teal background)
+
+### Visual States
+
+1. **Default** - Basic list view
+2. **With New Tag** - Shows new tag creation option at the top
+3. **With Selections** - Selected tags have teal background
+4. **Scrollable** - Long lists show custom scrollbar
+
+## Accessibility
+
+### ARIA Support
+
+- `role="combobox"` on container
+- `role="listbox"` on options list
+- `role="option"` on each tag option
+- `aria-selected` indicates selected state
+- `aria-multiselectable="true"` enables multi-selection
+- `aria-label` for screen readers
+
+### Keyboard Navigation
+
+| Key | Action |
+|-----|--------|
+| `Arrow Down` | Move to next option |
+| `Arrow Up` | Move to previous option |
+| `Enter` | Select/deselect option or create new tag |
+| `Space` | Select/deselect option |
+| `Escape` | Clear keyboard focus |
+| `Tab` | Move to manage tags button |
+
+### Focus Management
+
+- Visible focus indicators on all interactive elements
+- Keyboard navigation highlights current option
+- Tab order follows logical flow
+
+## Do's and Don'ts
+
+### Do
+
+✅ Use for tag management and multi-selection scenarios
+✅ Provide clear feedback when tags are selected
+✅ Allow keyboard navigation for accessibility
+✅ Show visual distinction between new and existing tags
+✅ Limit list height and use scrolling for long lists
+
+### Don't
+
+❌ Don't use for single-selection scenarios (use dropdown instead)
+❌ Don't disable keyboard navigation
+❌ Don't remove visual feedback for selected items
+❌ Don't make tag labels too long (truncate if needed)
+❌ Don't forget to handle tag creation validation
+
+## Design Tokens
+
+The component uses the following design tokens:
+
+### Colors
+
+- `--color-gray-1` (#333) - Text primary
+- `--color-gray-2` (#4F4F4F) - Text secondary
+- `--color-gray-4` (#BDBDBD) - Scrollbar thumb
+- `--color-gray-5` (#E0E0E0) - Borders
+- `--color-gray-6` (#F2F2F2) - Backgrounds, scrollbar track
+- `--color-white` (#FFFFFF) - White background
+- `--color-primary-teal-600` (#029C91) - Action/new tag
+- `--color-primary-teal-50` (#E1F7F5) - Selected state
+
+### Typography
+
+- Font family: Helvetica Neue
+- Font size: 14px
+- Regular weight: 400
+- Medium weight: 500
+- Line height: 1.4 (regular), 1.2 (medium)
+
+### Spacing
+
+- Padding: 12px, 6px, 4px
+- Gap: 8px
+- Border radius: 4px (container), 2px (images), 10px (scrollbar), 15px (avatars)
+
+## Related Components
+
+- **Tag** - Individual tag component for displaying selected tags
+- **Dropdown** - Single-selection dropdown menu
+- **Search Input** - Text input for filtering and searching
+
+## Implementation Notes
+
+- Component is fully controlled (manages state externally)
+- Supports custom scrollbar styling
+- Images and avatars are optional
+- Optimized for keyboard and screen reader users
+- Handles long tag labels with ellipsis
+- Performance optimized for large tag lists
