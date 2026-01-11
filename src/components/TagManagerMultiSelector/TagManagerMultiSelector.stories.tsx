@@ -55,6 +55,7 @@ const sampleTagsWithImages: Tag[] = [
 const meta: Meta<typeof TagManagerMultiSelector> = {
   title: 'Components/TagManagerMultiSelector',
   component: TagManagerMultiSelector,
+  tags: ['autodocs'],
   argTypes: {
     tags: {
       description: 'Array of tags to display',
@@ -84,6 +85,11 @@ const meta: Meta<typeof TagManagerMultiSelector> = {
   },
   parameters: {
     layout: 'centered',
+    docs: {
+      description: {
+        component: 'A dropdown component for selecting and managing tags with multi-selection support, new tag creation, and full keyboard accessibility.',
+      },
+    },
   },
 };
 
